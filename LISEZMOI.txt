@@ -1,0 +1,11 @@
+Sur ton VPS (Node 18 ou plus) :
+
+  git clone https://github.com/TON_PSEUDO/barre-tapotages.git && cd barre-tapotages
+  npm install
+  TIKTOK_USER=ton_pseudo npm start
+
+Puis ouvre http://IP_DU_VPS:3000 (port 3000 ouvert dans le pare-feu).
+Pour le laisser tourner : TIKTOK_USER=ton_pseudo pm2 start server.js
+
+La librairie tiktok-live-connector n'est pas officielle : elle peut casser
+quand TikTok change quelque chose.

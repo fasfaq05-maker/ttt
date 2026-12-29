@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Objectif tapotages</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; gap: 5vmin;
+         padding: 6vmin; background: #17122b; color: #fff; font-family: system-ui, sans-serif; text-align: center }
+  h1 { font-size: 11vmin }
+  #defi { font-size: 7vmin; color: #ffd166 }
+  .barre { height: 12vmin; border-radius: 99px; background: #342b57; overflow: hidden }
+  #fill { height: 100%; width: 0; background: #ff4d8d; transition: width .4s }
+  #compte { font-size: 9vmin; font-variant-numeric: tabular-nums }
+  #etat { font-size: 4vmin; opacity: .6 }
+</style>
+</head>
+<body>
+  <h1 id="titre">Objectif 5k</h1>
+  <p id="defi"></p>
+  <div class="barre"><div id="fill"></div></div>
+  <p id="compte">0</p>
+  <p id="etat">Connexion…</p>
+<script>
+// Change tes paliers et tes défis ici
+const PALIERS = [
+  [5000, 'Anecdote gênante'],
+  [10000, 'FAQ sans filtre'],
+  [30000, 'Vous choisissez mon défi'],
+  [50000, 'Vous choisissez le prochain live']
+];
+const $ = id => document.getElementById(id);
+const k = n => n >= 1000 ? n / 1000 + 'k' : n;
+function affiche(likes) {
+  let i = PALIERS.findIndex(([n]) => likes < n);
+  let but, defi;
+  if (i >= 0) [but, defi] = PALIERS[i];
+  else { but = (Math.floor(likes / 50000) + 1) * 50000; defi = 'On continue !'; }
+  const debut = i === 0 ? 0 : i > 0 ? PALIERS[i - 1][0] : but - 50000;
+  $('titre').textContent = 'Objectif ' + k(but);
+  $('defi').textContent = defi;
+  $('fill').style.width = (likes - debut) / (but - debut) * 100 + '%';
+  $('compte').textContent = likes.toLocaleString('fr-FR') + ' tapotages';
+}
+affiche(0);
+const es = new EventSource('events');
+es.onmessage = e => {
+  const s = JSON.parse(e.data);
+  affiche(s.likes);
+  $('etat').textContent = s.online ? 'En direct' : 'En attente du live…';
+};
+es.onerror = () => $('etat').textContent = 'Reconnexion…';
+</script>
+</body>
+</html>

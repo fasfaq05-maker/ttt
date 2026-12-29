@@ -1,0 +1,7 @@
+{
+  "name": "barre-tapotages",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "tiktok-live-connector": "^2.0.0" }
+}
